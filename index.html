@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>តារា ❤️ ស្រីធី — វិចិត្រសាលរូបថតពិសេស</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- Khmer Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&family=Moul&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            velvet: '#0d090b',
+            surface: '#181116',
+            ivory: '#fcf8f2',
+            gold: '#d4af37',
+            goldbright: '#f9e6b3'
+          },
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'sans-serif'],
+            moul: ['Moul', '"Kantumruy Pro"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #0d090b;
+      color: #fcf8f2;
+      font-family: 'Kantumruy Pro', sans-serif;
+      user-select: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .glass-panel {
+      background: rgba(20, 14, 18, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+    }
+
+    .pill-control {
+      background: rgba(26, 18, 24, 0.86);
+      border: 1px solid rgba(249, 230, 179, 0.24);
+      color: #fcf8f2;
+      transition: transform 0.16s ease, background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    .pill-control.is-on {
+      background: rgba(212, 175, 55, 0.25);
+      border-color: #d4af37;
+      color: #fff3cf;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
+    }
+
+    /* Full-Screen Horizontal Slider */
+    #sliderTrack {
+      display: flex;
+      width: 100vw;
+      height: 100dvh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      touch-action: pan-x;
+      cursor: grab;
+    }
+
+    #sliderTrack.is-dragging {
+      cursor: grabbing;
+      scroll-behavior: auto;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100dvh;
+      scroll-snap-align: start;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .slide-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8.8rem 1rem 12.2rem;
+    }
+
+    /* Full-Bleed Blurred Photo Background (.slide-blur-bg) */
+    .slide-blur-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      filter: blur(34px) brightness(0.45) saturate(1.28);
+      transform: scale(1.18);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s ease-out;
+    }
+
+    .slide-blur-bg.is-hidden-blur {
+      opacity: 0;
+    }
+
+    .slide-blur-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.14), rgba(13, 9, 11, 0.62) 76%),
+        linear-gradient(180deg, rgba(13, 9, 11, 0.48) 0%, rgba(13, 9, 11, 0.16) 50%, rgba(13, 9, 11, 0.68) 100%);
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-blur-tint.is-hidden-blur {
+      opacity: 0;
+    }
+
+    /* Subtle Golden Photo Frame */
+    .golden-photo-frame {
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 440px);
+      height: min(56dvh, 520px);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.56);
+      box-shadow:
+        0 20px 52px rgba(0, 0, 0, 0.68),
+        0 0 28px rgba(212, 175, 55, 0.2),
+        inset 0 0 0 1px rgba(249, 230, 179, 0.22);
+      background: rgba(18, 12, 16, 0.65);
+      will-change: transform, opacity, filter;
+    }
+
+    .centered-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      will-change: transform;
+      transition: transform 6.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide.is-current .centered-photo {
+      transform: scale(1.035);
+    }
+
+    /* 8 Distinct Non-Repeating Directional & Flying/Floating Transitions */
+    .slide.dir-anim-0.is-entering .golden-photo-frame {
+      animation: flyRightToLeft 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes flyRightToLeft {
+      0% { opacity: 0.22; transform: translate3d(26vw, -22px, 0) rotate(2.6deg) scale(0.92); filter: blur(3px); }
+      65% { opacity: 1; transform: translate3d(-1.4vw, 4px, 0) rotate(-0.5deg) scale(1.01); filter: blur(0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); filter: blur(0); }
+    }
+
+    .slide.dir-anim-1.is-entering .golden-photo-frame {
+      animation: flyLeftToRight 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes flyLeftToRight {
+      0% { opacity: 0.22; transform: translate3d(-26vw, -22px, 0) rotate(-2.6deg) scale(0.92); filter: blur(3px); }
+      65% { opacity: 1; transform: translate3d(1.4vw, 4px, 0) rotate(0.5deg) scale(1.01); filter: blur(0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); filter: blur(0); }
+    }
+
+    .slide.dir-anim-2.is-entering .golden-photo-frame {
+      animation: zoomDriftForward 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes zoomDriftForward {
+      0% { opacity: 0.25; transform: translate3d(12vw, 18px, 0) scale(0.86); filter: brightness(0.75) blur(3px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1) blur(0); }
+    }
+
+    .slide.dir-anim-3.is-entering .golden-photo-frame {
+      animation: zoomDriftBackward 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes zoomDriftBackward {
+      0% { opacity: 0.25; transform: translate3d(-12vw, 18px, 0) scale(1.13); filter: brightness(0.75) blur(3px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1) blur(0); }
+    }
+
+    .slide.dir-anim-4.is-entering .golden-photo-frame {
+      animation: kenBurnsArcLeft 1.15s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+    @keyframes kenBurnsArcLeft {
+      0% { opacity: 0.2; transform: translate3d(-20vw, 28px, 0) rotate(-3.2deg) scale(0.91); }
+      68% { opacity: 1; transform: translate3d(1vw, -6px, 0) rotate(0.7deg) scale(1.015); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+
+    .slide.dir-anim-5.is-entering .golden-photo-frame {
+      animation: kenBurnsArcRight 1.15s cubic-bezier(0.25, 1, 0.5, 1) both;
+    }
+    @keyframes kenBurnsArcRight {
+      0% { opacity: 0.2; transform: translate3d(20vw, 28px, 0) rotate(3.2deg) scale(0.91); }
+      68% { opacity: 1; transform: translate3d(-1vw, -6px, 0) rotate(-0.7deg) scale(1.015); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+
+    .slide.dir-anim-6.is-entering .golden-photo-frame {
+      animation: tiltFloatReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tiltFloatReveal {
+      0% { opacity: 0.24; transform: translate3d(-16vw, -16px, 0) rotate(-2deg) scale(0.93); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    }
+
+    .slide.dir-anim-7.is-entering .golden-photo-frame {
+      animation: luminousDissolveGlide 1.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes luminousDissolveGlide {
+      0% { opacity: 0.18; transform: translate3d(16vw, 0, 0) scale(0.95); filter: brightness(1.38) blur(4px); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: brightness(1) blur(0); }
+    }
+
+    .edge-vignette {
+      z-index: 3;
+      background:
+        linear-gradient(180deg, rgba(13, 9, 11, 0.72) 0%, rgba(13, 9, 11, 0.04) 26%, rgba(13, 9, 11, 0.08) 66%, rgba(13, 9, 11, 0.9) 100%),
+        radial-gradient(circle at center, transparent 54%, rgba(13, 9, 11, 0.45) 100%);
+    }
+
+    /* Layered Romantic Photo Effects Over Each Slide */
+    .romantic-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .romantic-overlay.is-hidden-effect {
+      opacity: 0 !important;
+    }
+
+    .romantic-overlay.is-shifting {
+      opacity: 0.32;
+      transform: scale(1.03);
+    }
+
+    .aura-layer {
+      position: absolute;
+      inset: -16%;
+      background:
+        radial-gradient(circle at 24% 25%, rgba(249, 230, 179, 0.24), transparent 46%),
+        radial-gradient(circle at 78% 30%, rgba(212, 175, 55, 0.2), transparent 48%),
+        radial-gradient(circle at 50% 54%, rgba(249, 230, 179, 0.13), transparent 62%);
+      filter: blur(20px);
+      animation: auraDriftA 10s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    .light-rays {
+      position: absolute;
+      inset: -20%;
+      background: repeating-linear-gradient(
+        -26deg,
+        rgba(249, 230, 179, 0.05) 0px,
+        rgba(249, 230, 179, 0.05) 26px,
+        transparent 26px,
+        transparent 88px
+      );
+      filter: blur(12px);
+      animation: raysSweep 14s ease-in-out infinite alternate;
+    }
+
+    .mood-1 .aura-layer {
+      filter: blur(22px) hue-rotate(8deg);
+      animation: auraDriftB 11s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    .mood-2 .aura-layer {
+      filter: blur(18px) saturate(1.26);
+      animation: auraDriftC 9.5s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+    }
+
+    @keyframes auraDriftA {
+      0% { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+      100% { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+    }
+    @keyframes auraDriftB {
+      0% { transform: translate3d(2%, -1%, 0) scale(1.04); }
+      100% { transform: translate3d(-2.5%, 2.2%, 0) scale(1); }
+    }
+    @keyframes auraDriftC {
+      0% { transform: translate3d(0, -2%, 0) scale(0.98); }
+      100% { transform: translate3d(1.5%, 2.5%, 0) scale(1.05); }
+    }
+    @keyframes raysSweep {
+      0% { transform: translate3d(-3%, -1%, 0); opacity: 0.55; }
+      100% { transform: translate3d(3%, 1.5%, 0); opacity: 0.95; }
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, rgba(255, 248, 224, 0.68), rgba(212, 175, 55, 0.14) 70%, transparent 100%);
+      box-shadow: 0 0 18px rgba(249, 230, 179, 0.25);
+      animation: bokehFloat var(--b-dur, 7.8s) cubic-bezier(0.45, 0, 0.55, 1) var(--b-delay, 0s) infinite alternate;
+    }
+    @keyframes bokehFloat {
+      0% { transform: translate3d(0, 0, 0) scale(0.92); opacity: 0.28; }
+      100% { transform: translate3d(var(--b-dx, 10px), var(--b-dy, -14px), 0) scale(1.1); opacity: 0.65; }
+    }
+
+    .floating-petal {
+      position: absolute;
+      top: -10%;
+      width: var(--p-size, 10px);
+      height: calc(var(--p-size, 10px) * 0.65);
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(255, 245, 212, 0.82), rgba(212, 175, 55, 0.44));
+      box-shadow: 0 0 8px rgba(249, 230, 179, 0.28);
+      animation: petalDrift var(--p-dur, 9s) linear var(--p-delay, 0s) infinite;
+    }
+    @keyframes petalDrift {
+      0% { transform: translate3d(0, -8%, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.78; }
+      85% { opacity: 0.68; }
+      100% { transform: translate3d(var(--p-drift, 24px), 112dvh, 0) rotate(240deg); opacity: 0; }
+    }
+
+    .twinkle-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #fff7df;
+      box-shadow: 0 0 10px 2px rgba(249, 230, 179, 0.8);
+      animation: twinklePulse var(--s-dur, 2.8s) ease-in-out var(--s-delay, 0s) infinite;
+    }
+    @keyframes twinklePulse {
+      0%, 100% { transform: scale(0.45); opacity: 0.18; }
+      50% { transform: scale(1.35); opacity: 0.92; }
+    }
+
+    #butterflyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      pointer-events: none;
+      z-index: 22;
+    }
+  </style>
+</head>
+<body class="bg-velvet text-ivory">
+
+  <!-- Golden Butterflies Canvas -->
+  <canvas id="butterflyCanvas"></canvas>
+
+  <!-- HEADER & PURE KHMER CONTROL BAR -->
+  <header class="fixed top-0 left-0 right-0 z-30 pt-2.5 px-3 pointer-events-none">
+    <div class="max-w-2xl mx-auto flex flex-col gap-1.5">
+
+      <!-- Top Row: Couple Title + Refresh + Admin Login / Logout -->
+      <div class="flex items-center justify-between gap-2 pointer-events-auto">
+        <div class="glass-panel rounded-2xl px-3 py-1.5 min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-gold shrink-0"></span>
+            <h1 class="text-sm font-bold text-goldbright truncate">តារា ❤️ ស្រីធី</h1>
+          </div>
+          <p class="text-[10px] text-ivory/80 truncate mt-0.5">
+            វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត
+          </p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="refreshBtn"
+            type="button"
+            class="glass-panel rounded-full px-2.5 py-1.5 text-[11px] font-semibold text-goldbright flex items-center gap-1 active:scale-95 whitespace-nowrap"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+            <span>ធ្វើឱ្យស្រស់</span>
+          </button>
+
+          <button
+            id="adminLoginOpenBtn"
+            type="button"
+            class="glass-panel rounded-full px-3 py-1.5 text-[11px] font-semibold text-goldbright active:scale-95 whitespace-nowrap"
+          >
+            គ្រប់គ្រង
+          </button>
+
+          <button
+            id="adminLogoutBtn"
+            type="button"
+            data-admin-only
+            class="hidden glass-panel rounded-full px-3 py-1.5 text-[11px] font-semibold text-red-200 border-red-400/50 active:scale-95 whitespace-nowrap"
+          >
+            ចាកចេញ
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Album Filters + Blur Background + Photo Effects + Golden Butterfly Toggle -->
+      <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar pointer-events-auto">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" data-filter="all" class="filter-pill pill-control is-on rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap">
+            ទាំងអស់ (<span id="countAll">០</span>)
+          </button>
+          <button type="button" data-filter="pre-wedding" class="filter-pill pill-control rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap">
+            មុនរៀបការ (<span id="countPre">០</span>)
+          </button>
+          <button type="button" data-filter="memory" class="filter-pill pill-control rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap">
+            អនុស្សារីយ៍ (<span id="countMem">០</span>)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="blurBgToggleBtn"
+            type="button"
+            class="pill-control is-on rounded-full px-2.5 py-1 text-[10px] font-semibold text-goldbright whitespace-nowrap"
+          >
+            ផ្ទៃព្រិល៖ បើក
+          </button>
+          <button
+            id="photoEffectToggleBtn"
+            type="button"
+            class="pill-control is-on rounded-full px-2.5 py-1 text-[10px] font-semibold text-goldbright whitespace-nowrap"
+          >
+            ពន្លឺរូបភាព៖ បើក
+          </button>
+          <button
+            id="butterflyToggleBtn"
+            type="button"
+            class="pill-control is-on rounded-full px-2.5 py-1 text-[10px] font-semibold text-goldbright whitespace-nowrap"
+          >
+            មេអំបៅ៖ បើក
+          </button>
+        </div>
+      </div>
+
+      <!-- Third Row: Admin-Only Music & Cloud Controls -->
+      <div id="adminToolsRow" data-admin-only class="hidden items-center justify-end gap-1.5 pointer-events-auto">
+        <button
+          id="openMusicModalBtn"
+          type="button"
+          class="glass-panel rounded-full px-3 py-1 text-[11px] font-medium text-goldbright active:scale-95 whitespace-nowrap"
+        >
+          តន្ត្រីផ្ទៃក្រោយ
+        </button>
+        <button
+          id="openCloudModalBtn"
+          type="button"
+          class="glass-panel rounded-full px-3 py-1 text-[11px] font-medium text-goldbright flex items-center gap-1.5 active:scale-95 whitespace-nowrap"
+        >
+          <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>ផ្ទុកពពក</span>
+        </button>
+      </div>
+
+      <!-- Subtle Dismissible Floating Pill When Autoplay Audio Needs First Touch -->
+      <div id="audioUnmuteBanner" class="hidden justify-center pointer-events-auto pt-0.5">
+        <div class="glass-panel rounded-full pl-3.5 pr-1.5 py-1 flex items-center gap-2 border-gold/60 shadow-lg">
+          <button
+            id="audioUnmuteTapBtn"
+            type="button"
+            class="text-[11px] font-semibold text-goldbright flex items-center gap-1.5 active:scale-95"
+          >
+            <span>🎵 ប៉ះដើម្បីបើកសំឡេងតន្ត្រី</span>
+          </button>
+          <button
+            id="audioBannerDismissBtn"
+            type="button"
+            aria-label="បិទផ្ទាំងជូនដំណឹង"
+            class="w-5 h-5 rounded-full bg-white/10 text-[10px] text-ivory/80 flex items-center justify-center active:scale-90"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CLASSIC HORIZONTAL SLIDER (#sliderTrack) -->
+  <main id="sliderTrack" class="no-scrollbar" aria-label="វិចិត្រសាលរូបថត តារា ❤️ ស្រីធី"></main>
+
+  <!-- PREV / NEXT SLIDE BUTTONS -->
+  <button
+    id="prevBtn"
+    type="button"
+    aria-label="រូបភាពមុន"
+    class="fixed left-2.5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full glass-panel flex items-center justify-center text-lg text-goldbright active:scale-90"
+  >
+    ‹
+  </button>
+  <button
+    id="nextBtn"
+    type="button"
+    aria-label="រូបភាពបន្ទាប់"
+    class="fixed right-2.5 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full glass-panel flex items-center justify-center text-lg text-goldbright active:scale-90"
+  >
+    ›
+  </button>
+
+  <!-- BOTTOM BAR: SOFT MUSIC PLAYER + SLIDE COUNTER + AUTOPLAY & ADMIN ACTIONS -->
+  <footer class="fixed bottom-0 left-0 right-0 z-30 pb-3 px-3 pointer-events-none">
+    <div class="max-w-2xl mx-auto flex flex-col gap-1.5">
+
+      <!-- Soft Background Music Player Bar -->
+      <div class="glass-panel rounded-full px-3 py-1.5 flex items-center justify-between gap-2 pointer-events-auto">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button
+            id="musicToggleBtn"
+            type="button"
+            class="rounded-full px-2.5 py-1 text-[11px] font-semibold bg-gold/25 border border-gold/50 text-goldbright active:scale-95 shrink-0"
+          >
+            ចាក់
+          </button>
+          <button
+            id="musicMuteBtn"
+            type="button"
+            class="rounded-full px-2.5 py-1 text-[11px] font-semibold bg-white/10 border border-gold/30 text-ivory active:scale-95 shrink-0"
+          >
+            បិទសំឡេង
+          </button>
+          <span id="musicStatusLabel" class="text-[11px] text-ivory/85 truncate">
+            តន្ត្រីផ្ទៃក្រោយសំឡេងស្រទន់
+          </span>
+        </div>
+
+        <span id="musicVolumeBadge" class="text-[11px] font-semibold text-goldbright shrink-0 px-1">
+          ៣៥%
+        </span>
+      </div>
+
+      <!-- Slide Counter & Dots in Khmer Numerals -->
+      <div class="flex items-center justify-between gap-2 px-1 pointer-events-auto">
+        <span id="slideCounterLabel" class="glass-panel rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-goldbright">
+          ១ / ៤
+        </span>
+        <div id="slideDots" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar max-w-[46vw] py-1"></div>
+        <span id="transitionNameBadge" class="glass-panel rounded-full px-2.5 py-0.5 text-[10px] text-ivory/80 truncate max-w-[38vw]">
+          រំកិលរូបភាព
+        </span>
+      </div>
+
+      <!-- Autoplay Button & Admin Add / Delete -->
+      <div class="flex items-center justify-between gap-2 pointer-events-auto">
+        <button
+          id="autoplayBtn"
+          type="button"
+          class="glass-panel rounded-full px-3.5 py-2 text-xs font-semibold text-goldbright active:scale-95"
+        >
+          ស្វ័យប្រវត្តិ៖ បិទ
+        </button>
+
+        <div data-admin-only class="hidden items-center gap-1.5">
+          <button
+            id="deleteSlideBtn"
+            type="button"
+            class="rounded-full px-3 py-2 text-xs font-semibold bg-red-500/25 border border-red-400/50 text-red-200 active:scale-95"
+          >
+            លុប
+          </button>
+          <button
+            id="openAddPhotoBtn"
+            type="button"
+            class="rounded-full px-4 py-2 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold shadow-lg active:scale-95"
+          >
+            + បន្ថែមរូបភាព
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- KHMER TOAST MESSAGE -->
+  <div id="khmerToast" class="fixed top-28 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="khmerToastText" class="glass-panel rounded-full px-4 py-1.5 text-xs font-medium text-goldbright whitespace-nowrap"></div>
+  </div>
+
+  <!-- MODAL 1: ADMIN LOGIN -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-surface border border-gold/40 rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-moul text-sm text-goldbright">ចូលគ្រប់គ្រង</h2>
+        <button id="closeLoginModalBtn" type="button" aria-label="បិទ" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+
+      <form id="loginForm" autocomplete="off" class="space-y-3">
+        <div>
+          <label for="loginUsername" class="block text-xs text-ivory/85 mb-1">ឈ្មោះគណនី</label>
+          <input
+            id="loginUsername"
+            type="text"
+            required
+            placeholder="បញ្ចូលឈ្មោះគណនី"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-xs text-ivory/85 mb-1">លេខសម្ងាត់</label>
+          <input
+            id="loginPassword"
+            type="password"
+            required
+            autocomplete="new-password"
+            placeholder="••••••"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory tracking-widest outline-none focus:border-gold"
+          />
+        </div>
+
+        <p id="loginErrorText" class="hidden text-[11px] text-red-200 bg-red-500/20 border border-red-400/40 rounded-xl px-3 py-1.5">
+          ឈ្មោះគណនី ឬលេខសម្ងាត់មិនត្រឹមត្រូវទេ។
+        </p>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl py-2.5 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold active:scale-95"
+        >
+          យល់ព្រមចូល
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD PHOTO FROM PHONE OR DIRECT URL (ADMIN ONLY) -->
+  <div id="addPhotoModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-gold/40 rounded-2xl p-5 shadow-2xl max-h-[88dvh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-moul text-sm text-goldbright">+ បន្ថែមរូបភាព</h2>
+        <button id="closeAddPhotoModalBtn" type="button" aria-label="បិទ" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+
+      <form id="addPhotoForm" class="space-y-3">
+        <div>
+          <label for="photoCategorySelect" class="block text-xs text-ivory/85 mb-1">ប្រភេទអាល់ប៊ុម</label>
+          <select id="photoCategorySelect" class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none">
+            <option value="pre-wedding">មុនរៀបការ</option>
+            <option value="memory">អនុស្សារីយ៍</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="photoLabelInput" class="block text-xs text-ivory/85 mb-1">ចំណងជើងរូបភាព</label>
+          <input
+            id="photoLabelInput"
+            type="text"
+            placeholder="ឧទាហរណ៍៖ ពេលវេលាដ៏ផ្អែមល្ហែម"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="photoCaptionInput" class="block text-xs text-ivory/85 mb-1">សារអនុស្សារីយ៍</label>
+          <input
+            id="photoCaptionInput"
+            type="text"
+            placeholder="ឧទាហរណ៍៖ ស្រឡាញ់ជារៀងរហូត"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="photoFileInput" class="block text-xs text-goldbright font-semibold mb-1">
+            ជ្រើសរើសរូបភាពពីទូរស័ព្ទ
+          </label>
+          <input
+            id="photoFileInput"
+            type="file"
+            accept="image/*"
+            multiple
+            class="w-full rounded-xl bg-velvet border border-dashed border-gold/50 px-3 py-2 text-xs text-ivory file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-gold file:text-velvet file:font-semibold"
+          />
+          <div id="photoPreviewStrip" class="mt-2 flex gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <div>
+          <label for="photoDirectUrlInput" class="block text-xs text-ivory/85 mb-1">
+            ឬបញ្ចូលតំណភ្ជាប់រូបភាពផ្ទាល់ (ស្រេចចិត្ត)
+          </label>
+          <input
+            id="photoDirectUrlInput"
+            type="url"
+            placeholder="https://..."
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <p id="photoCompressStatus" class="hidden text-[11px] text-goldbright"></p>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl py-2.5 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold active:scale-95"
+        >
+          រក្សាទុករូបភាព
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADMIN YOUTUBE MUSIC SETTINGS -->
+  <div id="musicModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-gold/40 rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-moul text-sm text-goldbright">តន្ត្រីផ្ទៃក្រោយ</h2>
+        <button id="closeMusicModalBtn" type="button" aria-label="បិទ" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+
+      <form id="musicForm" class="space-y-3">
+        <div>
+          <label for="ytInput" class="block text-xs text-ivory/85 mb-1">តំណភ្ជាប់ ឬលេខសម្គាល់បទចម្រៀង</label>
+          <input
+            id="ytInput"
+            type="text"
+            required
+            placeholder="បញ្ចូលតំណភ្ជាប់ ឬលេខសម្គាល់បទចម្រៀង"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between text-xs text-ivory/85 mb-1">
+            <label for="softVolRange">កម្រិតសំឡេងស្រទន់ផ្ទៃក្រោយ</label>
+            <span id="softVolRangeLabel" class="text-goldbright font-semibold">៣៥%</span>
+          </div>
+          <input
+            id="softVolRange"
+            type="range"
+            min="10"
+            max="50"
+            value="35"
+            class="w-full accent-[#d4af37] cursor-pointer"
+          />
+          <p class="text-[10px] text-ivory/65 mt-1">
+            កម្រិតសំឡេងស្រទន់ចន្លោះ ១០% ដល់ ៥០% សម្រាប់ចាក់កំដរដោយស្វ័យប្រវត្តិ។
+          </p>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-xl py-2.5 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold active:scale-95"
+        >
+          រក្សាទុក និងធ្វើសមកាលកម្ម
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: ADMIN CLOUD SETTINGS -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-surface border border-gold/40 rounded-2xl p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-moul text-sm text-goldbright">ផ្ទុកពពក</h2>
+        <button id="closeCloudModalBtn" type="button" aria-label="បិទ" class="w-7 h-7 rounded-full bg-white/10 text-xs">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="cloudEndpointInput" class="block text-xs text-ivory/85 mb-1">អាសយដ្ឋានផ្ទុកទិន្នន័យ</label>
+          <input
+            id="cloudEndpointInput"
+            type="text"
+            placeholder="បញ្ចូលអាសយដ្ឋានផ្ទុកទិន្នន័យ"
+            class="w-full rounded-xl bg-velvet border border-gold/30 px-3 py-2 text-xs text-ivory outline-none focus:border-gold"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="cloudSaveSyncBtn"
+            type="button"
+            class="rounded-xl py-2 px-3 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold active:scale-95"
+          >
+            រក្សាទុក និងបញ្ជូន
+          </button>
+          <button
+            id="cloudFetchNowBtn"
+            type="button"
+            class="rounded-xl py-2 px-3 text-xs font-semibold text-goldbright bg-white/10 border border-gold/35 active:scale-95"
+          >
+            ទាញយកទិន្នន័យ
+          </button>
+        </div>
+
+        <p id="cloudModalStatus" class="text-[11px] text-ivory/75">
+          រក្សាទុក និងធ្វើសមកាលកម្មរូបភាព តន្ត្រីផ្ទៃក្រោយ និងការកំណត់។
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden YouTube IFrame Player Container (1x1 opacity-0 so mobile browsers never throttle it) -->
+  <div id="ytHiddenWrap" class="fixed bottom-0 right-0 w-px h-px opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+    <div id="ytPlayerSlot"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, KHMER NUMERALS & OFFLINE-SAFE SAMPLE PHOTOS («តារា ❤️ ស្រីធី»)
+    // =========================================================================
+    const EXPECTED_ADMIN_USER = 'dara';
+    const EXPECTED_ADMIN_PASS_PLAIN = '360518';
+    const DEFAULT_NPOINT_ENDPOINT = 'https://api.npoint.io/745e9877b4c425f6d6c3';
+
+    const KEY_PHOTOS = 'tara_sreytih_gallery_photos_v10';
+    const KEY_CLEARED_DEFAULT = 'tara_sreytih_cleared_default_v10';
+    const KEY_CLOUD_URL = 'tara_sreytih_npoint_url_v10';
+    const KEY_MUSIC = 'tara_sreytih_music_cfg_v10';
+    const KEY_BUTTERFLY = 'tara_sreytih_butterfly_on_v10';
+    const KEY_PHOTO_EFFECT = 'tara_sreytih_photo_effect_on_v10';
+    const KEY_BLUR_BG = 'tara_sreytih_blur_bg_on_v10';
+    const SESSION_ADMIN = 'tara_sreytih_admin_session_v10';
+
+    // Default Romantic Khmer Background Song
+    const DEFAULT_YOUTUBE_ID = 'lTRiuFIWV54';
+    const DEFAULT_SOFT_VOLUME = 35;
+
+    function toKhmerNum(value) {
+      const digits = ['០', '១', '២', '៣', '៤', '៥', '៦', '៧', '៨', '៩'];
+      return String(value).replace(/\d/g, (d) => digits[Number(d)]);
+    }
+
+    function fromKhmerNum(str) {
+      const khmerDigits = '០១២៣៤៥៦៧៨៩';
+      return String(str).replace(/[០-៩]/g, (ch) => String(khmerDigits.indexOf(ch)));
+    }
+
+    function createSamplePhotoSvg(titleKhmer, badgeKhmer, bgStart, bgMid) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${bgStart}" />
+              <stop offset="55%" stop-color="${bgMid}" />
+              <stop offset="100%" stop-color="#100b0e" />
+            </linearGradient>
+            <radialGradient id="goldGlow" cx="50%" cy="44%" r="44%">
+              <stop offset="0%" stop-color="#f9e6b3" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#d4af37" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="900" height="1200" fill="url(#bgGrad)" />
+          <rect width="900" height="1200" fill="url(#goldGlow)" />
+          <rect x="46" y="46" width="808" height="1108" rx="34" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="3" />
+          <circle cx="450" cy="445" r="148" fill="#d4af37" fill-opacity="0.12" stroke="#f9e6b3" stroke-opacity="0.34" stroke-width="2" />
+          <path d="M450 510 C450 510 370 456 370 398 C370 365 396 342 425 342 C442 342 450 354 450 354 C450 354 458 342 475 342 C504 342 530 365 530 398 C530 456 450 510 450 510 Z" fill="#f9e6b3" fill-opacity="0.88" />
+          <text x="450" y="660" text-anchor="middle" fill="#f9e6b3" font-size="46" font-family="sans-serif" font-weight="bold">តារា ❤️ ស្រីធី</text>
+          <text x="450" y="726" text-anchor="middle" fill="#fcf8f2" font-size="32" font-family="sans-serif">${titleKhmer}</text>
+          <rect x="270" y="766" width="360" height="52" rx="26" fill="#d4af37" fill-opacity="0.22" stroke="#d4af37" stroke-opacity="0.55" />
+          <text x="450" y="800" text-anchor="middle" fill="#f9e6b3" font-size="22" font-family="sans-serif">${badgeKhmer}</text>
+        </svg>
+      `.trim();
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_SAMPLE_PHOTOS = [
+      {
+        id: 'default-slide-1',
+        category: 'pre-wedding',
+        title: 'ក្តីស្រឡាញ់ដំបូងដ៏ផ្អែមល្ហែម',
+        caption: 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត',
+        imageUrl: createSamplePhotoSvg('ក្តីស្រឡាញ់ដំបូងដ៏ផ្អែមល្ហែម', `មុនរៀបការ • រូបទី ${toKhmerNum(1)}`, '#351c29', '#1c1218')
+      },
+      {
+        id: 'default-slide-2',
+        category: 'pre-wedding',
+        title: 'ពាក្យសន្យាក្រោមពន្លឺមាស',
+        caption: 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត',
+        imageUrl: createSamplePhotoSvg('ពាក្យសន្យាក្រោមពន្លឺមាស', `មុនរៀបការ • រូបទី ${toKhmerNum(2)}`, '#2d1e34', '#16111c')
+      },
+      {
+        id: 'default-slide-3',
+        category: 'memory',
+        title: 'ដំណើរកម្សាន្ត និងស្នាមញញឹម',
+        caption: 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត',
+        imageUrl: createSamplePhotoSvg('ដំណើរកម្សាន្ត និងស្នាមញញឹម', `អនុស្សារីយ៍ • រូបទី ${toKhmerNum(1)}`, '#1d2b36', '#11161d')
+      },
+      {
+        id: 'default-slide-4',
+        category: 'memory',
+        title: 'អនុស្សារីយ៍មិនអាចបំភ្លេចបាន',
+        caption: 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត',
+        imageUrl: createSamplePhotoSvg('អនុស្សារីយ៍មិនអាចបំភ្លេចបាន', `អនុស្សារីយ៍ • រូបទី ${toKhmerNum(2)}`, '#341e24', '#181014')
+      }
+    ];
+
+    // =========================================================================
+    // 2. DYNAMIC SHA-256 AUTHENTICATION (NEVER MISMATCHES)
+    // =========================================================================
+    function sha256PureJs(ascii) {
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      let result = '';
+      const words = [];
+      const asciiBitLength = ascii.length * 8;
+
+      const hash = [];
+      const k = [];
+      let primeCounter = 0;
+
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (let factor = 0; factor < 313; factor += candidate) {
+            isComposite[factor] = candidate;
+          }
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+
+      ascii += '\x80';
+      while (ascii.length % 64 - 56) ascii += '\x00';
+      for (let i = 0; i < ascii.length; i++) {
+        const code = ascii.charCodeAt(i);
+        if (code >> 8) return '';
+        words[i >> 2] |= code << ((3 - i) % 4) * 8;
+      }
+      words[words.length] = (asciiBitLength / maxWord) | 0;
+      words[words.length] = asciiBitLength;
+
+      for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0, 8);
+
+        for (let i = 16; i < 64; i++) {
+          const s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+          const s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+          w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+        }
+
+        for (let i = 0; i < 64; i++) {
+          const S1 = rightRotate(hash[4], 6) ^ rightRotate(hash[4], 11) ^ rightRotate(hash[4], 25);
+          const ch = (hash[4] & hash[5]) ^ (~hash[4] & hash[6]);
+          const temp1 = (hash[7] + S1 + ch + k[i] + w[i]) | 0;
+          const S0 = rightRotate(hash[0], 2) ^ rightRotate(hash[0], 13) ^ rightRotate(hash[0], 22);
+          const maj = (hash[0] & hash[1]) ^ (hash[0] & hash[2]) ^ (hash[1] & hash[2]);
+          const temp2 = (S0 + maj) | 0;
+
+          hash[7] = hash[6];
+          hash[6] = hash[5];
+          hash[5] = hash[4];
+          hash[4] = (hash[3] + temp1) | 0;
+          hash[3] = hash[2];
+          hash[2] = hash[1];
+          hash[1] = hash[0];
+          hash[0] = (temp1 + temp2) | 0;
+        }
+
+        for (let i = 0; i < 8; i++) {
+          hash[i] = (hash[i] + oldHash[i]) | 0;
+        }
+      }
+
+      for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+          const byteVal = (hash[i] >> (j * 8)) & 255;
+          result += ((byteVal < 16) ? '0' : '') + byteVal.toString(16);
+        }
+      }
+      return result;
+    }
+
+    async function computeSha256(plainText) {
+      try {
+        if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(plainText);
+          const digest = await window.crypto.subtle.digest('SHA-256', bytes);
+          return Array.from(new Uint8Array(digest))
+            .map((b) => b.toString(16).padStart(2, '0'))
+            .join('');
+        }
+      } catch (_err) {}
+      return sha256PureJs(plainText);
+    }
+
+    let expectedPassHashCache = '';
+    async function getExpectedAdminPassHash() {
+      if (!expectedPassHashCache) {
+        expectedPassHashCache = await computeSha256(EXPECTED_ADMIN_PASS_PLAIN);
+      }
+      return expectedPassHashCache;
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & SHUFFLED DIRECTIONAL ANIMATION DECK
+    // =========================================================================
+    let isAdminLoggedIn = false;
+    let galleryPhotos = [];
+    let clearedDefault = false;
+    let cloudEndpoint = DEFAULT_NPOINT_ENDPOINT;
+    let activeFilter = 'all';
+    let butterflyEnabled = true;
+    let photoEffectEnabled = true;
+    let blurBgEnabled = true;
+    let currentSlideIndex = 0;
+    let autoplayInterval = null;
+    let overlayMoodStep = 0;
+
+    // 8 Directional & Flying/Floating Slide Animations in Pure Khmer
+    const DIRECTIONAL_ANIMATIONS = [
+      { className: 'dir-anim-0', labelKhmer: 'ហោះពីស្តាំទៅឆ្វេង ទៅមុនរលូន', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-1', labelKhmer: 'ហោះពីឆ្វេងទៅស្តាំ ថយក្រោយរលូន', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-2', labelKhmer: 'ពង្រីករសាត់ទៅមុនទន់ភ្លន់', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-3', labelKhmer: 'បង្រួមរសាត់ថយក្រោយទន់ភ្លន់', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-4', labelKhmer: 'អណ្តែតកោងឡើងពីឆ្វេង', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-5', labelKhmer: 'អណ្តែតកោងឡើងពីស្តាំ', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-6', labelKhmer: 'យោលអណ្តែតពីឆ្វេងទៅស្តាំ', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] },
+      { className: 'dir-anim-7', labelKhmer: 'រលាយពន្លឺរំកិលផ្ដេក', forwardPool: [0, 2, 5, 7], backwardPool: [1, 3, 4, 6] }
+    ];
+
+    let animationDeck = [];
+    let lastAnimationIndex = -1;
+
+    function refillAnimationDeck(preferredPool = null) {
+      const baseIndices = Array.isArray(preferredPool) && preferredPool.length > 0
+        ? [...preferredPool]
+        : DIRECTIONAL_ANIMATIONS.map((_, idx) => idx);
+
+      const fullSet = DIRECTIONAL_ANIMATIONS.map((_, idx) => idx);
+      const combined = [...baseIndices, ...fullSet];
+
+      for (let i = combined.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = combined[i];
+        combined[i] = combined[j];
+        combined[j] = tmp;
+      }
+
+      const cleanDeck = [];
+      let prev = lastAnimationIndex;
+      for (const idx of combined) {
+        if (idx !== prev && !cleanDeck.includes(idx)) {
+          cleanDeck.push(idx);
+          prev = idx;
+        }
+      }
+      for (const idx of fullSet) {
+        if (idx !== prev && !cleanDeck.includes(idx)) {
+          cleanDeck.push(idx);
+          prev = idx;
+        }
+      }
+      animationDeck = cleanDeck;
+    }
+
+    function pickDirectionalAnimationIndex(direction = 'forward') {
+      if (animationDeck.length === 0) {
+        const spec = DIRECTIONAL_ANIMATIONS[0];
+        const pool = direction === 'backward' ? spec.backwardPool : spec.forwardPool;
+        refillAnimationDeck(pool);
+      }
+
+      let candidateIdx = animationDeck.shift();
+      if (candidateIdx === lastAnimationIndex && animationDeck.length > 0) {
+        const alt = animationDeck.shift();
+        animationDeck.push(candidateIdx);
+        candidateIdx = alt;
+      }
+
+      lastAnimationIndex = candidateIdx;
+      return candidateIdx;
+    }
+
+    let musicSettings = {
+      videoId: DEFAULT_YOUTUBE_ID,
+      softVolume: DEFAULT_SOFT_VOLUME
+    };
+    let ytPlayerInstance = null;
+    let ytApiReady = false;
+    let isMusicPlaying = false;
+    let isMusicMuted = false;
+    let userExplicitlyMuted = false;
+    let userExplicitlyPaused = false;
+    let audioBannerDismissed = false;
+
+    const sliderTrack = document.getElementById('sliderTrack');
+    const slideDots = document.getElementById('slideDots');
+    const slideCounterLabel = document.getElementById('slideCounterLabel');
+    const transitionNameBadge = document.getElementById('transitionNameBadge');
+
+    let toastTimer = null;
+    function showToast(messageKhmer) {
+      const box = document.getElementById('khmerToast');
+      const label = document.getElementById('khmerToastText');
+      label.textContent = messageKhmer;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove('opacity-100');
+        box.classList.add('opacity-0');
+      }, 2100);
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(KEY_PHOTOS, JSON.stringify(galleryPhotos));
+        localStorage.setItem(KEY_CLEARED_DEFAULT, clearedDefault ? '1' : '0');
+        localStorage.setItem(KEY_CLOUD_URL, cloudEndpoint);
+        localStorage.setItem(KEY_MUSIC, JSON.stringify(musicSettings));
+        localStorage.setItem(KEY_BUTTERFLY, butterflyEnabled ? '1' : '0');
+        localStorage.setItem(KEY_PHOTO_EFFECT, photoEffectEnabled ? '1' : '0');
+        localStorage.setItem(KEY_BLUR_BG, blurBgEnabled ? '1' : '0');
+      } catch (_err) {}
+    }
+
+    function getActiveGalleryPhotos() {
+      if (galleryPhotos.length > 0) return galleryPhotos;
+      if (clearedDefault) return [];
+      return DEFAULT_SAMPLE_PHOTOS;
+    }
+
+    function getFilteredSlides() {
+      const list = getActiveGalleryPhotos();
+      if (activeFilter === 'all') return list;
+      return list.filter((item) => item.category === activeFilter);
+    }
+
+    function refreshAlbumCounts() {
+      const allList = getActiveGalleryPhotos();
+      document.getElementById('countAll').textContent = toKhmerNum(allList.length);
+      document.getElementById('countPre').textContent = toKhmerNum(
+        allList.filter((p) => p.category === 'pre-wedding').length
+      );
+      document.getElementById('countMem').textContent = toKhmerNum(
+        allList.filter((p) => p.category === 'memory').length
+      );
+    }
+
+    function refreshCloudBadge() {
+      const dot = document.getElementById('cloudDot');
+      if (!dot) return;
+      if (cloudEndpoint) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+      }
+    }
+
+    // =========================================================================
+    // 4. ADMIN LOGIN / LOGOUT UI & DYNAMIC SHA-256 VERIFICATION (dara / 360518)
+    // =========================================================================
+    function applyAdminUI() {
+      document.querySelectorAll('[data-admin-only]').forEach((el) => {
+        if (isAdminLoggedIn) {
+          el.classList.remove('hidden');
+          if (el.id === 'adminToolsRow' || el.classList.contains('items-center')) {
+            el.classList.add('flex');
+          }
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      });
+
+      const loginBtn = document.getElementById('adminLoginOpenBtn');
+      if (isAdminLoggedIn) {
+        loginBtn.classList.add('hidden');
+      } else {
+        loginBtn.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('adminLoginOpenBtn').addEventListener('click', () => {
+      document.getElementById('loginErrorText').classList.add('hidden');
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      document.getElementById('loginModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeLoginModalBtn').addEventListener('click', () => {
+      document.getElementById('loginModal').classList.add('hidden');
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawUser = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const normalizedPass = fromKhmerNum(document.getElementById('loginPassword').value).trim();
+      const errBox = document.getElementById('loginErrorText');
+
+      const [enteredHash, expectedHash] = await Promise.all([
+        computeSha256(normalizedPass),
+        getExpectedAdminPassHash()
+      ]);
+
+      if (rawUser === EXPECTED_ADMIN_USER && enteredHash === expectedHash) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem(SESSION_ADMIN, '1');
+        document.getElementById('loginModal').classList.add('hidden');
+        document.getElementById('loginPassword').value = '';
+        errBox.classList.add('hidden');
+        applyAdminUI();
+        renderSlides();
+        showToast('ចូលគ្រប់គ្រងបានជោគជ័យ');
+      } else {
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem(SESSION_ADMIN);
+      applyAdminUI();
+      renderSlides();
+      showToast('បានចាកចេញពីការគ្រប់គ្រង');
+    });
+
+    // =========================================================================
+    // 5. SLIDER RENDERING, ROMANTIC PHOTO EFFECTS & SMOOTH AUTOPLAY
+    // =========================================================================
+    function buildSlideOverlay(index) {
+      const hiddenClass = photoEffectEnabled ? '' : ' is-hidden-effect';
+      const bokehCoords = [
+        { left: '10%', top: '16%', size: '56px', dx: '12px', dy: '-14px', dur: '7.6s', delay: '0.2s' },
+        { left: '78%', top: '18%', size: '48px', dx: '-10px', dy: '-16px', dur: '8.4s', delay: '1.1s' },
+        { left: '16%', top: '68%', size: '64px', dx: '14px', dy: '-12px', dur: '9.1s', delay: '0.7s' },
+        { left: '80%', top: '66%', size: '52px', dx: '-12px', dy: '-15px', dur: '7.9s', delay: '1.8s' },
+        { left: '48%', top: '14%', size: '40px', dx: '8px', dy: '-10px', dur: '8.8s', delay: '0.9s' }
+      ];
+
+      const bokehHtml = bokehCoords
+        .map(
+          (b) => `<span class="bokeh-orb" style="left:${b.left};top:${b.top};width:${b.size};height:${b.size};--b-dx:${b.dx};--b-dy:${b.dy};--b-dur:${b.dur};--b-delay:${b.delay};"></span>`
+        )
+        .join('');
+
+      const petalsHtml = [0, 1, 2, 3, 4]
+        .map((n) => {
+          const left = ((index * 19 + n * 21) % 88) + 6;
+          const size = 9 + (n % 3) * 3;
+          const dur = (8.8 + (n % 4) * 1.6).toFixed(1) + 's';
+          const delay = ((n * 1.4 + index * 0.6) % 5).toFixed(1) + 's';
+          const drift = (n % 2 === 0 ? 1 : -1) * (18 + n * 5) + 'px';
+          return `<span class="floating-petal" style="left:${left}%;--p-size:${size}px;--p-dur:${dur};--p-delay:${delay};--p-drift:${drift};"></span>`;
+        })
+        .join('');
+
+      const sparklesHtml = [0, 1, 2, 3, 4, 5]
+        .map((s) => {
+          const left = ((index * 17 + s * 16) % 86) + 7;
+          const top = ((index * 23 + s * 15) % 68) + 14;
+          const dur = (2.4 + (s % 3) * 0.7).toFixed(1) + 's';
+          const delay = (s * 0.45).toFixed(2) + 's';
+          return `<span class="twinkle-dot" style="left:${left}%;top:${top}%;--s-dur:${dur};--s-delay:${delay};"></span>`;
+        })
+        .join('');
+
+      return `
+        <div class="romantic-overlay mood-${overlayMoodStep}${hiddenClass}">
+          <div class="aura-layer"></div>
+          <div class="light-rays"></div>
+          ${bokehHtml}
+          ${petalsHtml}
+          ${sparklesHtml}
+        </div>
+      `;
+    }
+
+    function shiftOverlayMoodSmoothly() {
+      overlayMoodStep = (overlayMoodStep + 1) % 3;
+      const overlays = sliderTrack.querySelectorAll('.romantic-overlay');
+      overlays.forEach((ov) => ov.classList.add('is-shifting'));
+      clearTimeout(shiftOverlayMoodSmoothly._timer);
+      shiftOverlayMoodSmoothly._timer = setTimeout(() => {
+        overlays.forEach((ov) => {
+          ov.classList.remove('mood-0', 'mood-1', 'mood-2', 'is-shifting');
+          ov.classList.add(`mood-${overlayMoodStep}`);
+        });
+      }, 280);
+    }
+
+    function syncPhotoEffectButton() {
+      const btn = document.getElementById('photoEffectToggleBtn');
+      btn.classList.toggle('is-on', photoEffectEnabled);
+      btn.textContent = photoEffectEnabled ? 'ពន្លឺរូបភាព៖ បើក' : 'ពន្លឺរូបភាព៖ បិទ';
+      sliderTrack.querySelectorAll('.romantic-overlay').forEach((ov) => {
+        ov.classList.toggle('is-hidden-effect', !photoEffectEnabled);
+      });
+    }
+
+    function syncBlurBgButton() {
+      const btn = document.getElementById('blurBgToggleBtn');
+      if (!btn) return;
+      btn.classList.toggle('is-on', blurBgEnabled);
+      btn.textContent = blurBgEnabled ? 'ផ្ទៃព្រិល៖ បើក' : 'ផ្ទៃព្រិល៖ បិទ';
+      sliderTrack.querySelectorAll('.slide-blur-bg, .slide-blur-tint').forEach((el) => {
+        el.classList.toggle('is-hidden-blur', !blurBgEnabled);
+      });
+    }
+
+    function triggerDirectionalSlideAnimation(slideIdx, direction = 'forward') {
+      const allSlides = sliderTrack.querySelectorAll('.slide');
+      const target = allSlides[slideIdx];
+      if (!target) return;
+
+      const animIdx = pickDirectionalAnimationIndex(direction);
+      const spec = DIRECTIONAL_ANIMATIONS[animIdx];
+
+      allSlides.forEach((node) => {
+        node.classList.remove('is-entering', ...DIRECTIONAL_ANIMATIONS.map((t) => t.className));
+      });
+
+      target.classList.add(spec.className);
+      void target.offsetWidth;
+      target.classList.add('is-entering');
+      transitionNameBadge.textContent = spec.labelKhmer;
+
+      clearTimeout(triggerDirectionalSlideAnimation._timer);
+      triggerDirectionalSlideAnimation._timer = setTimeout(() => {
+        target.classList.remove('is-entering');
+      }, 1200);
+    }
+
+    function smoothScrollHorizontal(targetLeft, durationMs = 880) {
+      const startLeft = sliderTrack.scrollLeft;
+      const delta = targetLeft - startLeft;
+      if (Math.abs(delta) < 1) {
+        sliderTrack.scrollLeft = targetLeft;
+        return;
+      }
+
+      cancelAnimationFrame(smoothScrollHorizontal._raf);
+      const startTime = performance.now();
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / durationMs);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        sliderTrack.scrollLeft = startLeft + delta * eased;
+        if (progress < 1) {
+          smoothScrollHorizontal._raf = requestAnimationFrame(step);
+        }
+      }
+
+      smoothScrollHorizontal._raf = requestAnimationFrame(step);
+    }
+
+    function syncSlideIndicators(totalCount) {
+      if (!totalCount) {
+        slideCounterLabel.textContent = `${toKhmerNum(0)} / ${toKhmerNum(0)}`;
+        slideDots.innerHTML = '';
+        return;
+      }
+      slideCounterLabel.textContent = `${toKhmerNum(currentSlideIndex + 1)} / ${toKhmerNum(totalCount)}`;
+      Array.from(slideDots.children).forEach((dotEl, idx) => {
+        dotEl.className = `h-2 rounded-full transition-all duration-300 ${
+          idx === currentSlideIndex ? 'w-5 bg-gold' : 'w-2 bg-ivory/35'
+        }`;
+      });
+      sliderTrack.querySelectorAll('.slide').forEach((node, idx) => {
+        node.classList.toggle('is-current', idx === currentSlideIndex);
+      });
+    }
+
+    function renderSlides() {
+      refreshAlbumCounts();
+      refreshCloudBadge();
+
+      const slides = getFilteredSlides();
+      sliderTrack.innerHTML = '';
+      slideDots.innerHTML = '';
+
+      if (!slides.length) {
+        sliderTrack.innerHTML = `
+          <div class="slide flex flex-col items-center justify-center p-6 text-center">
+            <div class="glass-panel rounded-3xl px-6 py-7 max-w-xs w-full flex flex-col items-center gap-3">
+              <p class="font-moul text-sm text-goldbright">មិនមានរូបភាពក្នុងអាល់ប៊ុមទេ</p>
+              <p class="text-xs text-ivory/75">
+                ${clearedDefault
+                  ? 'រូបភាពគំរូដើមត្រូវបានលុបរួចរាល់។ អ្នកអាចបន្ថែមរូបភាពថ្មីរបស់ តារា ❤️ ស្រីធី បាន។'
+                  : 'មិនមានរូបភាពក្នុងប្រភេទនេះទេ។'}
+              </p>
+              <button
+                type="button"
+                onclick="document.getElementById('openAddPhotoBtn').click()"
+                class="${isAdminLoggedIn ? '' : 'hidden '}mt-1 rounded-full px-4 py-2 text-xs font-bold text-velvet bg-gradient-to-r from-goldbright to-gold active:scale-95"
+              >
+                + បន្ថែមរូបភាព
+              </button>
+            </div>
+          </div>
+        `;
+        syncSlideIndicators(0);
+        return;
+      }
+
+      if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+
+      slides.forEach((photo, idx) => {
+        const section = document.createElement('section');
+        section.className = 'slide' + (idx === currentSlideIndex ? ' is-current' : '');
+        const categoryKhmer = photo.category === 'pre-wedding' ? 'មុនរៀបការ' : 'អនុស្សារីយ៍';
+        const blurHiddenClass = blurBgEnabled ? '' : ' is-hidden-blur';
+
+        section.innerHTML = `
+          <div class="slide-stage">
+            <img src="${photo.imageUrl}" alt="" class="slide-blur-bg${blurHiddenClass}" aria-hidden="true" />
+            <div class="slide-blur-tint${blurHiddenClass}" aria-hidden="true"></div>
+            <div class="golden-photo-frame">
+              <img src="${photo.imageUrl}" alt="${photo.title}" class="centered-photo" draggable="false" />
+            </div>
+            ${buildSlideOverlay(idx)}
+          </div>
+          <div class="edge-vignette absolute inset-0 pointer-events-none"></div>
+          <div class="absolute inset-x-0 bottom-36 px-5 z-10 pointer-events-none">
+            <div class="max-w-xl mx-auto">
+              <span class="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold bg-gold/20 border border-gold/50 text-goldbright mb-1">
+                ${categoryKhmer}
+              </span>
+              <h2 class="font-moul text-sm text-ivory">តារា ❤️ ស្រីធី — ${photo.title}</h2>
+              <p class="text-xs text-goldbright/85 mt-0.5">${photo.caption || ''}</p>
+            </div>
+          </div>
+        `;
+
+        sliderTrack.appendChild(section);
+
+        const dotBtn = document.createElement('button');
+        dotBtn.type = 'button';
+        dotBtn.ariaLabel = `រូបទី ${toKhmerNum(idx + 1)}`;
+        dotBtn.className = `h-2 rounded-full transition-all duration-300 ${
+          idx === currentSlideIndex ? 'w-5 bg-gold' : 'w-2 bg-ivory/35'
+        }`;
+        dotBtn.addEventListener('click', () => {
+          const dir = idx < currentSlideIndex ? 'backward' : 'forward';
+          moveToSlide(idx, false, dir);
+        });
+        slideDots.appendChild(dotBtn);
+      });
+
+      moveToSlide(currentSlideIndex, true, 'forward');
+    }
+
+    function moveToSlide(targetIdx, instant = false, direction = 'forward') {
+      const slides = getFilteredSlides();
+      if (!slides.length) return;
+      const prevIdx = currentSlideIndex;
+      currentSlideIndex = ((targetIdx % slides.length) + slides.length) % slides.length;
+      const slideWidth = sliderTrack.clientWidth || window.innerWidth || 1;
+      const targetLeft = currentSlideIndex * slideWidth;
+
+      if (instant) {
+        sliderTrack.scrollLeft = targetLeft;
+      } else {
+        smoothScrollHorizontal(targetLeft, 880);
+        shiftOverlayMoodSmoothly();
+        const effectiveDir = direction || (currentSlideIndex < prevIdx ? 'backward' : 'forward');
+        triggerDirectionalSlideAnimation(currentSlideIndex, effectiveDir);
+      }
+      syncSlideIndicators(slides.length);
+    }
+
+    sliderTrack.addEventListener('scroll', () => {
+      clearTimeout(sliderTrack._snapTimer);
+      sliderTrack._snapTimer = setTimeout(() => {
+        const slides = getFilteredSlides();
+        if (!slides.length) return;
+        const slideWidth = sliderTrack.clientWidth || window.innerWidth || 1;
+        const idx = Math.round(sliderTrack.scrollLeft / slideWidth);
+        if (idx >= 0 && idx < slides.length && idx !== currentSlideIndex) {
+          const dir = idx < currentSlideIndex ? 'backward' : 'forward';
+          currentSlideIndex = idx;
+          syncSlideIndicators(slides.length);
+          shiftOverlayMoodSmoothly();
+          triggerDirectionalSlideAnimation(currentSlideIndex, dir);
+        }
+      }, 85);
+    });
+
+    // Touch & Mouse Horizontal Swipe
+    let isDraggingSlide = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragStartScroll = 0;
+    let dragMovedX = false;
+
+    sliderTrack.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      isDraggingSlide = true;
+      dragMovedX = false;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      dragStartScroll = sliderTrack.scrollLeft;
+      if (e.pointerType === 'mouse') {
+        sliderTrack.classList.add('is-dragging');
+      }
+    });
+
+    sliderTrack.addEventListener('pointermove', (e) => {
+      if (!isDraggingSlide) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) {
+        dragMovedX = true;
+        if (e.pointerType === 'mouse') {
+          sliderTrack.scrollLeft = dragStartScroll - dx;
+        }
+      }
+    });
+
+    function finishSlideDrag(e) {
+      if (!isDraggingSlide) return;
+      isDraggingSlide = false;
+      sliderTrack.classList.remove('is-dragging');
+      if (!dragMovedX) return;
+
+      const dx = e.clientX - dragStartX;
+      const slides = getFilteredSlides();
+      if (!slides.length) return;
+      if (Math.abs(dx) > 42) {
+        if (dx < 0) moveToSlide(currentSlideIndex + 1, false, 'forward');
+        else moveToSlide(currentSlideIndex - 1, false, 'backward');
+      } else {
+        moveToSlide(currentSlideIndex, false, 'forward');
+      }
+    }
+
+    sliderTrack.addEventListener('pointerup', finishSlideDrag);
+    sliderTrack.addEventListener('pointercancel', finishSlideDrag);
+
+    window.addEventListener('resize', () => moveToSlide(currentSlideIndex, true, 'forward'));
+    document.getElementById('prevBtn').addEventListener('click', () => moveToSlide(currentSlideIndex - 1, false, 'backward'));
+    document.getElementById('nextBtn').addEventListener('click', () => moveToSlide(currentSlideIndex + 1, false, 'forward'));
+
+    // Autoplay Toggle («ស្វ័យប្រវត្តិ៖ បើក/បិទ»)
+    const autoplayBtn = document.getElementById('autoplayBtn');
+    autoplayBtn.addEventListener('click', () => {
+      if (autoplayInterval) {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+        autoplayBtn.textContent = 'ស្វ័យប្រវត្តិ៖ បិទ';
+        autoplayBtn.classList.remove('is-on');
+      } else {
+        const slides = getFilteredSlides();
+        if (!slides.length) {
+          showToast('មិនមានរូបភាពសម្រាប់ចាក់ស្វ័យប្រវត្តិទេ');
+          return;
+        }
+        autoplayBtn.textContent = 'ស្វ័យប្រវត្តិ៖ បើក';
+        autoplayBtn.classList.add('is-on');
+        autoplayInterval = setInterval(() => {
+          const dir = Math.random() < 0.72 ? 'forward' : 'backward';
+          moveToSlide(currentSlideIndex + 1, false, dir);
+        }, 4200);
+      }
+    });
+
+    document.querySelectorAll('.filter-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach((b) => b.classList.remove('is-on'));
+        btn.classList.add('is-on');
+        activeFilter = btn.dataset.filter;
+        currentSlideIndex = 0;
+        renderSlides();
+      });
+    });
+
+    document.getElementById('photoEffectToggleBtn').addEventListener('click', () => {
+      photoEffectEnabled = !photoEffectEnabled;
+      syncPhotoEffectButton();
+      saveLocalState();
+      showToast(photoEffectEnabled ? 'ពន្លឺរូបភាព៖ បើក' : 'ពន្លឺរូបភាព៖ បិទ');
+    });
+
+    document.getElementById('blurBgToggleBtn').addEventListener('click', () => {
+      blurBgEnabled = !blurBgEnabled;
+      syncBlurBgButton();
+      saveLocalState();
+      showToast(blurBgEnabled ? 'ផ្ទៃព្រិល៖ បើក' : 'ផ្ទៃព្រិល៖ បិទ');
+    });
+
+    // Universal Refresh Button («ធ្វើឱ្យស្រស់»)
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      showToast('កំពុងធ្វើឱ្យស្រស់...');
+      if (cloudEndpoint) {
+        await pullFromCloud(true);
+      } else {
+        renderSlides();
+        showToast('បានធ្វើឱ្យស្រស់រួចរាល់');
+      }
+      if (!userExplicitlyPaused) {
+        unmuteAndPlayFromUserGesture(true);
+      }
+    });
+
+    // =========================================================================
+    // 6. FULL PHOTO DELETION (INCLUDING DEFAULT) & PHONE PHOTO / URL UPLOAD
+    // =========================================================================
+    function compressImageFileToJpeg(file, maxSize = 860, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const fileReader = new FileReader();
+        fileReader.onerror = reject;
+        fileReader.onload = () => {
+          const image = new Image();
+          image.onerror = reject;
+          image.onload = () => {
+            let width = image.width || maxSize;
+            let height = image.height || maxSize;
+            if (width > maxSize || height > maxSize) {
+              if (width >= height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            const cvs = document.createElement('canvas');
+            cvs.width = width;
+            cvs.height = height;
+            const context = cvs.getContext('2d');
+            context.drawImage(image, 0, 0, width, height);
+            resolve(cvs.toDataURL('image/jpeg', quality));
+          };
+          image.src = fileReader.result;
+        };
+        fileReader.readAsDataURL(file);
+      });
+    }
+
+    const photoFileInput = document.getElementById('photoFileInput');
+    const photoPreviewStrip = document.getElementById('photoPreviewStrip');
+
+    document.getElementById('openAddPhotoBtn').addEventListener('click', () => {
+      if (!isAdminLoggedIn) return;
+      photoFileInput.value = '';
+      photoPreviewStrip.innerHTML = '';
+      document.getElementById('photoLabelInput').value = '';
+      document.getElementById('photoCaptionInput').value = '';
+      document.getElementById('photoDirectUrlInput').value = '';
+      document.getElementById('photoCompressStatus').classList.add('hidden');
+      document.getElementById('addPhotoModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeAddPhotoModalBtn').addEventListener('click', () => {
+      document.getElementById('addPhotoModal').classList.add('hidden');
+    });
+
+    photoFileInput.addEventListener('change', () => {
+      photoPreviewStrip.innerHTML = '';
+      Array.from(photoFileInput.files || []).forEach((file) => {
+        const thumb = document.createElement('img');
+        thumb.src = URL.createObjectURL(file);
+        thumb.alt = file.name;
+        thumb.className = 'w-14 h-14 rounded-lg object-cover border border-gold/40 shrink-0';
+        photoPreviewStrip.appendChild(thumb);
+      });
+    });
+
+    document.getElementById('addPhotoForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminLoggedIn) return;
+
+      const selectedFiles = Array.from(photoFileInput.files || []);
+      const directUrl = document.getElementById('photoDirectUrlInput').value.trim();
+      if (!selectedFiles.length && !directUrl) {
+        showToast('សូមជ្រើសរើសរូបភាព ឬបញ្ចូលតំណភ្ជាប់ជាមុនសិន');
+        return;
+      }
+
+      const categoryVal = document.getElementById('photoCategorySelect').value;
+      const labelVal = document.getElementById('photoLabelInput').value.trim() || 'អនុស្សារីយ៍ពិសេស';
+      const captionVal = document.getElementById('photoCaptionInput').value.trim() || 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត';
+      const statusEl = document.getElementById('photoCompressStatus');
+
+      const createdItems = [];
+      if (selectedFiles.length) {
+        statusEl.classList.remove('hidden');
+        for (let i = 0; i < selectedFiles.length; i++) {
+          statusEl.textContent = `កំពុងបង្រួមរូបភាពទី ${toKhmerNum(i + 1)} / ${toKhmerNum(selectedFiles.length)}...`;
+          const compressedDataUrl = await compressImageFileToJpeg(selectedFiles[i]);
+          createdItems.push({
+            id: `custom-${Date.now()}-${i}`,
+            category: categoryVal,
+            title: selectedFiles.length > 1 ? `${labelVal} (${toKhmerNum(i + 1)})` : labelVal,
+            caption: captionVal,
+            imageUrl: compressedDataUrl
+          });
+        }
+      }
+
+      if (directUrl) {
+        createdItems.push({
+          id: `custom-url-${Date.now()}`,
+          category: categoryVal,
+          title: labelVal,
+          caption: captionVal,
+          imageUrl: directUrl
+        });
+      }
+
+      galleryPhotos = [...createdItems, ...getActiveGalleryPhotos()];
+      clearedDefault = false;
+      saveLocalState();
+      currentSlideIndex = 0;
+      renderSlides();
+      document.getElementById('addPhotoModal').classList.add('hidden');
+      showToast('បានបន្ថែមរូបភាពរួចរាល់');
+
+      if (cloudEndpoint) {
+        await pushToCloud(false);
+      }
+    });
+
+    // Delete any photo including default sample photos & persist clearedDefault: true
+    document.getElementById('deleteSlideBtn').addEventListener('click', async () => {
+      if (!isAdminLoggedIn) return;
+      const visibleList = getFilteredSlides();
+      const currentItem = visibleList[currentSlideIndex];
+      if (!currentItem) return;
+
+      const baseList = getActiveGalleryPhotos();
+      const updatedList = baseList.filter((item) => item.id !== currentItem.id);
+      galleryPhotos = updatedList;
+
+      if (updatedList.length === 0) {
+        clearedDefault = true;
+      }
+
+      saveLocalState();
+      renderSlides();
+      showToast('បានលុបរូបភាពរួចរាល់');
+
+      if (cloudEndpoint) {
+        await pushToCloud(false);
+      }
+    });
+
+    // =========================================================================
+    // 7. YOUTUBE BACKGROUND MUSIC (FAST AUTOPLAY + FIRST-TOUCH UNMUTE)
+    // =========================================================================
+    function parseYouTubeVideoId(rawInput) {
+      if (!rawInput) return '';
+      const clean = rawInput.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+
+      try {
+        const urlObj = new URL(clean.startsWith('http') ? clean : 'https://' + clean);
+        if (urlObj.hostname.includes('youtu.be')) {
+          const candidate = urlObj.pathname.replace(/^\/+/, '').split('/')[0];
+          if (/^[a-zA-Z0-9_-]{11}$/.test(candidate)) return candidate;
+        }
+        const vQuery = urlObj.searchParams.get('v');
+        if (vQuery && /^[a-zA-Z0-9_-]{11}$/.test(vQuery)) return vQuery;
+
+        const segments = urlObj.pathname.split('/').filter(Boolean);
+        const markerIdx = segments.findIndex((s) => s === 'embed' || s === 'shorts' || s === 'live');
+        if (markerIdx !== -1 && segments[markerIdx + 1] && /^[a-zA-Z0-9_-]{11}$/.test(segments[markerIdx + 1])) {
+          return segments[markerIdx + 1];
+        }
+      } catch (_err) {}
+
+      const regexMatch = clean.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([a-zA-Z0-9_-]{11})/);
+      return regexMatch ? regexMatch[1] : '';
+    }
+
+    function refreshAudioUnmuteBanner() {
+      const banner = document.getElementById('audioUnmuteBanner');
+      if (!banner) return;
+      const shouldShow =
+        Boolean(musicSettings.videoId) &&
+        !audioBannerDismissed &&
+        !userExplicitlyMuted &&
+        !userExplicitlyPaused &&
+        (isMusicMuted || !isMusicPlaying);
+
+      if (shouldShow) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    function updateMusicUI() {
+      const toggleBtn = document.getElementById('musicToggleBtn');
+      const muteBtn = document.getElementById('musicMuteBtn');
+      const statusLabel = document.getElementById('musicStatusLabel');
+      const volBadge = document.getElementById('musicVolumeBadge');
+
+      volBadge.textContent = `${toKhmerNum(musicSettings.softVolume)}%`;
+      muteBtn.textContent = isMusicMuted ? 'បើកសំឡេង' : 'បិទសំឡេង';
+
+      if (!musicSettings.videoId) {
+        toggleBtn.textContent = 'ចាក់';
+        statusLabel.textContent = 'មិនទាន់កំណត់បទចម្រៀង';
+        refreshAudioUnmuteBanner();
+        return;
+      }
+
+      if (isMusicPlaying) {
+        toggleBtn.textContent = 'ផ្អាក';
+        statusLabel.textContent = isMusicMuted
+          ? 'តន្ត្រីផ្ទៃក្រោយ • កំពុងបិទសំឡេង (ប៉ះដើម្បីឮ)'
+          : `កំពុងចាក់តន្ត្រីផ្ទៃក្រោយ • កម្រិត ${toKhmerNum(musicSettings.softVolume)}%`;
+      } else {
+        toggleBtn.textContent = 'ចាក់';
+        statusLabel.textContent = `តន្ត្រីផ្ទៃក្រោយសំឡេងស្រទន់ • កម្រិត ${toKhmerNum(musicSettings.softVolume)}%`;
+      }
+      refreshAudioUnmuteBanner();
+    }
+
+    function syncPlayerMuteAndVolume() {
+      if (!ytPlayerInstance) return;
+      const safeVol = Math.max(10, Math.min(50, Number(musicSettings.softVolume) || DEFAULT_SOFT_VOLUME));
+      try {
+        if (typeof ytPlayerInstance.setVolume === 'function') {
+          ytPlayerInstance.setVolume(safeVol);
+        }
+        if (isMusicMuted) {
+          if (typeof ytPlayerInstance.mute === 'function') ytPlayerInstance.mute();
+        } else {
+          if (typeof ytPlayerInstance.unMute === 'function') ytPlayerInstance.unMute();
+          if (typeof ytPlayerInstance.setVolume === 'function') ytPlayerInstance.setVolume(safeVol);
+        }
+      } catch (_err) {}
+    }
+
+    function attemptImmediateAudibleAutoplay(playerTarget) {
+      const p = playerTarget || ytPlayerInstance;
+      if (!p) return;
+      const safeVol = Math.max(10, Math.min(50, Number(musicSettings.softVolume) || DEFAULT_SOFT_VOLUME));
+      try {
+        p.mute();
+        p.playVideo();
+        setTimeout(() => {
+          if (!userExplicitlyMuted && !userExplicitlyPaused) {
+            try {
+              p.unMute();
+              p.setVolume(safeVol);
+              isMusicMuted = typeof p.isMuted === 'function' ? Boolean(p.isMuted()) : false;
+            } catch (_e) {
+              isMusicMuted = true;
+            }
+            updateMusicUI();
+          }
+        }, 250);
+      } catch (_err) {
+        isMusicMuted = true;
+        updateMusicUI();
+      }
+    }
+
+    function unmuteAndPlayFromUserGesture(forceUnmute = true) {
+      if (!musicSettings.videoId) return;
+      if (forceUnmute) {
+        userExplicitlyMuted = false;
+        userExplicitlyPaused = false;
+        isMusicMuted = false;
+      }
+      if (!ytPlayerInstance || typeof ytPlayerInstance.playVideo !== 'function') {
+        return;
+      }
+      try {
+        syncPlayerMuteAndVolume();
+        ytPlayerInstance.playVideo();
+        if (!userExplicitlyMuted) {
+          ytPlayerInstance.unMute();
+          ytPlayerInstance.setVolume(Math.max(10, Math.min(50, Number(musicSettings.softVolume) || DEFAULT_SOFT_VOLUME)));
+          isMusicMuted = false;
+        }
+        isMusicPlaying = true;
+        updateMusicUI();
+      } catch (_err) {}
+    }
+
+    function mountOrLoadYouTubeTrack(videoId) {
+      if (!videoId) return;
+      if (!ytApiReady || typeof YT === 'undefined' || !YT.Player) {
+        return;
+      }
+
+      if (ytPlayerInstance && typeof ytPlayerInstance.loadVideoById === 'function') {
+        try {
+          ytPlayerInstance.loadVideoById({ videoId, startSeconds: 0 });
+          attemptImmediateAudibleAutoplay(ytPlayerInstance);
+          return;
+        } catch (_err) {}
+      }
+
+      document.getElementById('ytPlayerSlot').innerHTML = '';
+      ytPlayerInstance = new YT.Player('ytPlayerSlot', {
+        height: '1',
+        width: '1',
+        videoId,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          loop: 1,
+          playlist: videoId
+        },
+        events: {
+          onReady: (event) => {
+            attemptImmediateAudibleAutoplay(event.target);
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              isMusicPlaying = true;
+              if (!userExplicitlyMuted && typeof event.target.isMuted === 'function') {
+                isMusicMuted = Boolean(event.target.isMuted());
+              }
+              updateMusicUI();
+            } else if (event.data === YT.PlayerState.PAUSED) {
+              isMusicPlaying = false;
+              updateMusicUI();
+            } else if (event.data === YT.PlayerState.ENDED) {
+              try {
+                event.target.playVideo();
+              } catch (_err) {}
+            }
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytApiReady = true;
+      if (musicSettings.videoId) {
+        mountOrLoadYouTubeTrack(musicSettings.videoId);
+      }
+    };
+
+    (function loadYouTubeSdkImmediately() {
+      if (document.getElementById('yt-iframe-api-script')) return;
+      const script = document.createElement('script');
+      script.id = 'yt-iframe-api-script';
+      script.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(script);
+    })();
+
+    // Global First-Touch / Pointer / Click Unmute Listener for Mobile & Telegram WebView
+    function handleFirstScreenInteraction(e) {
+      if (userExplicitlyMuted || userExplicitlyPaused) return;
+      if (e.target && e.target.closest('#musicToggleBtn, #musicMuteBtn, #audioBannerDismissBtn')) return;
+      if (musicSettings.videoId && (isMusicMuted || !isMusicPlaying)) {
+        unmuteAndPlayFromUserGesture(true);
+      }
+    }
+
+    ['touchstart', 'pointerdown', 'click'].forEach((evtName) => {
+      window.addEventListener(evtName, handleFirstScreenInteraction, { passive: true, capture: true });
+    });
+
+    document.getElementById('audioUnmuteTapBtn').addEventListener('click', () => {
+      unmuteAndPlayFromUserGesture(true);
+      showToast('បានបើកសំឡេងតន្ត្រីផ្ទៃក្រោយ');
+    });
+
+    document.getElementById('audioBannerDismissBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      audioBannerDismissed = true;
+      refreshAudioUnmuteBanner();
+    });
+
+    document.getElementById('musicToggleBtn').addEventListener('click', () => {
+      if (!musicSettings.videoId) {
+        showToast('មិនទាន់កំណត់បទចម្រៀង');
+        return;
+      }
+      if (isMusicPlaying) {
+        userExplicitlyPaused = true;
+        try {
+          if (ytPlayerInstance && typeof ytPlayerInstance.pauseVideo === 'function') {
+            ytPlayerInstance.pauseVideo();
+          }
+        } catch (_err) {}
+        isMusicPlaying = false;
+        updateMusicUI();
+        showToast('បានផ្អាកតន្ត្រីផ្ទៃក្រោយ');
+      } else {
+        userExplicitlyPaused = false;
+        unmuteAndPlayFromUserGesture(!userExplicitlyMuted);
+      }
+    });
+
+    document.getElementById('musicMuteBtn').addEventListener('click', () => {
+      isMusicMuted = !isMusicMuted;
+      userExplicitlyMuted = isMusicMuted;
+      syncPlayerMuteAndVolume();
+      if (!isMusicMuted && !isMusicPlaying && !userExplicitlyPaused) {
+        unmuteAndPlayFromUserGesture(true);
+      } else {
+        updateMusicUI();
+      }
+      showToast(isMusicMuted ? 'បានបិទសំឡេងតន្ត្រី' : 'បានបើកសំឡេងតន្ត្រី');
+    });
+
+    // Admin Music Modal
+    document.getElementById('openMusicModalBtn').addEventListener('click', () => {
+      if (!isAdminLoggedIn) return;
+      document.getElementById('ytInput').value = musicSettings.videoId
+        ? `https://youtu.be/${musicSettings.videoId}`
+        : '';
+      document.getElementById('softVolRange').value = String(musicSettings.softVolume);
+      document.getElementById('softVolRangeLabel').textContent = `${toKhmerNum(musicSettings.softVolume)}%`;
+      document.getElementById('musicModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeMusicModalBtn').addEventListener('click', () => {
+      document.getElementById('musicModal').classList.add('hidden');
+    });
+
+    document.getElementById('softVolRange').addEventListener('input', (e) => {
+      document.getElementById('softVolRangeLabel').textContent = `${toKhmerNum(e.target.value)}%`;
+    });
+
+    document.getElementById('musicForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isAdminLoggedIn) return;
+
+      const parsedId = parseYouTubeVideoId(document.getElementById('ytInput').value);
+      const chosenVol = Math.max(10, Math.min(50, Number(document.getElementById('softVolRange').value) || DEFAULT_SOFT_VOLUME));
+
+      if (!parsedId) {
+        showToast('តំណភ្ជាប់ ឬលេខសម្គាល់មិនត្រឹមត្រូវទេ');
+        return;
+      }
+
+      musicSettings = { videoId: parsedId, softVolume: chosenVol };
+      userExplicitlyMuted = false;
+      userExplicitlyPaused = false;
+      isMusicMuted = false;
+      saveLocalState();
+      updateMusicUI();
+      mountOrLoadYouTubeTrack(parsedId);
+      unmuteAndPlayFromUserGesture(true);
+      document.getElementById('musicModal').classList.add('hidden');
+      showToast('បានរក្សាទុកតន្ត្រីផ្ទៃក្រោយរួចរាល់');
+
+      if (cloudEndpoint) {
+        await pushToCloud(false);
+      }
+    });
+
+    // =========================================================================
+    // 8. NPOINT.IO CLOUD SYNC
+    // =========================================================================
+    function normalizeCloudUrl(raw) {
+      if (!raw) return '';
+      const trimmed = raw.trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://api.npoint.io/${trimmed.replace(/^\/+/, '')}`;
+    }
+
+    async function pushToCloud(showFeedback = true) {
+      if (!isAdminLoggedIn) return;
+      const endpoint = normalizeCloudUrl(document.getElementById('cloudEndpointInput').value || cloudEndpoint);
+      if (!endpoint) {
+        showToast('សូមបញ្ចូលអាសយដ្ឋានផ្ទុកទិន្នន័យ');
+        return;
+      }
+
+      cloudEndpoint = endpoint;
+      saveLocalState();
+      refreshCloudBadge();
+
+      const statusBox = document.getElementById('cloudModalStatus');
+      if (showFeedback) statusBox.textContent = 'កំពុងបញ្ជូនទិន្នន័យទៅប្រព័ន្ធពពក...';
+
+      try {
+        const activeList = getActiveGalleryPhotos();
+        const payload = {
+          couple: 'តារា ❤️ ស្រីធី',
+          updatedAt: new Date().toISOString(),
+          photos: activeList,
+          clearedDefault: clearedDefault || activeList.length === 0,
+          music: musicSettings,
+          butterflyEnabled,
+          photoEffectEnabled,
+          blurBgEnabled
+        };
+
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+
+        if (showFeedback) {
+          statusBox.textContent = 'បានរក្សាទុក និងធ្វើសមកាលកម្មទៅប្រព័ន្ធពពកដោយជោគជ័យ។';
+          showToast('បានបញ្ជូនទិន្នន័យទៅប្រព័ន្ធពពក');
+        }
+      } catch (_err) {
+        if (showFeedback) {
+          statusBox.textContent = 'មិនអាចបញ្ជូនទិន្នន័យទៅប្រព័ន្ធពពកបានទេ។';
+          showToast('បរាជ័យក្នុងការបញ្ជូនទៅប្រព័ន្ធពពក');
+        }
+      }
+    }
+
+    async function pullFromCloud(showFeedback = true) {
+      const endpoint = normalizeCloudUrl(document.getElementById('cloudEndpointInput').value || cloudEndpoint);
+      if (!endpoint) {
+        if (showFeedback) showToast('សូមបញ្ចូលអាសយដ្ឋានផ្ទុកទិន្នន័យ');
+        return;
+      }
+
+      cloudEndpoint = endpoint;
+      saveLocalState();
+      refreshCloudBadge();
+
+      const statusBox = document.getElementById('cloudModalStatus');
+      if (showFeedback) statusBox.textContent = 'កំពុងទាញយកទិន្នន័យពីប្រព័ន្ធពពក...';
+
+      try {
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const data = await response.json();
+
+        const remotePhotos = Array.isArray(data) ? data : Array.isArray(data.photos) ? data.photos : null;
+        if (remotePhotos) {
+          galleryPhotos = remotePhotos.map((p, idx) => ({
+            id: p.id || `cloud-photo-${Date.now()}-${idx}`,
+            category: p.category === 'memory' ? 'memory' : 'pre-wedding',
+            title: p.title || 'អនុស្សារីយ៍ តារា ❤️ ស្រីធី',
+            caption: p.caption || 'វិចិត្រសាលរូបថតពិសេស • ស្រឡាញ់ជារៀងរហូត',
+            imageUrl: p.imageUrl
+          }));
+          clearedDefault = remotePhotos.length === 0 && Boolean(data && !Array.isArray(data) && data.clearedDefault);
+        } else if (data && !Array.isArray(data) && data.clearedDefault === true) {
+          galleryPhotos = [];
+          clearedDefault = true;
+        }
+
+        if (data && !Array.isArray(data) && data.music && typeof data.music === 'object') {
+          const remoteVid = parseYouTubeVideoId(data.music.videoId || data.music.url || '');
+          const remoteVol = typeof data.music.softVolume === 'number'
+            ? Math.max(10, Math.min(50, data.music.softVolume))
+            : musicSettings.softVolume;
+          if (remoteVid) {
+            const trackChanged = remoteVid !== musicSettings.videoId || remoteVol !== musicSettings.softVolume;
+            musicSettings = { videoId: remoteVid, softVolume: remoteVol };
+            updateMusicUI();
+            if (trackChanged) {
+              mountOrLoadYouTubeTrack(remoteVid);
+            } else {
+              syncPlayerMuteAndVolume();
+            }
+          }
+        }
+
+        if (data && !Array.isArray(data) && typeof data.butterflyEnabled === 'boolean') {
+          butterflyEnabled = data.butterflyEnabled;
+          syncButterflyButton();
+        }
+
+        if (data && !Array.isArray(data) && typeof data.photoEffectEnabled === 'boolean') {
+          photoEffectEnabled = data.photoEffectEnabled;
+          syncPhotoEffectButton();
+        }
+
+        if (data && !Array.isArray(data) && typeof data.blurBgEnabled === 'boolean') {
+          blurBgEnabled = data.blurBgEnabled;
+          syncBlurBgButton();
+        }
+
+        saveLocalState();
+        currentSlideIndex = 0;
+        renderSlides();
+
+        if (showFeedback) {
+          statusBox.textContent = 'បានទាញយកទិន្នន័យពីប្រព័ន្ធពពកដោយជោគជ័យ។';
+          showToast('បានធ្វើឱ្យស្រស់ទិន្នន័យរួចរាល់');
+        }
+      } catch (_err) {
+        if (showFeedback) {
+          statusBox.textContent = 'មិនអាចទាញយកទិន្នន័យពីប្រព័ន្ធពពកបានទេ។';
+          showToast('បរាជ័យក្នុងការទាញយកទិន្នន័យ');
+        }
+      }
+    }
+
+    document.getElementById('openCloudModalBtn').addEventListener('click', () => {
+      if (!isAdminLoggedIn) return;
+      document.getElementById('cloudEndpointInput').value = cloudEndpoint || DEFAULT_NPOINT_ENDPOINT;
+      document.getElementById('cloudModalStatus').textContent = 'ត្រៀមរួចរាល់សម្រាប់ធ្វើសមកាលកម្មទិន្នន័យ។';
+      document.getElementById('cloudModal').classList.remove('hidden');
+    });
+
+    document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
+      document.getElementById('cloudModal').classList.add('hidden');
+    });
+
+    document.getElementById('cloudSaveSyncBtn').addEventListener('click', () => pushToCloud(true));
+    document.getElementById('cloudFetchNowBtn').addEventListener('click', () => pullFromCloud(true));
+
+    // =========================================================================
+    // 9. TOGGLEABLE GOLDEN BUTTERFLIES («មេអំបៅមាស»)
+    // =========================================================================
+    const butterflyCanvas = document.getElementById('butterflyCanvas');
+    const butterflyCtx = butterflyCanvas.getContext('2d');
+    let butterflyList = [];
+
+    function resizeButterflyCanvas() {
+      butterflyCanvas.width = window.innerWidth;
+      butterflyCanvas.height = window.innerHeight;
+    }
+
+    function syncButterflyButton() {
+      const btn = document.getElementById('butterflyToggleBtn');
+      btn.classList.toggle('is-on', butterflyEnabled);
+      btn.textContent = butterflyEnabled ? 'មេអំបៅ៖ បើក' : 'មេអំបៅ៖ បិទ';
+    }
+
+    function spawnGoldenButterfly(x, y, burst = false) {
+      butterflyList.push({
+        x: typeof x === 'number' ? x : Math.random() * butterflyCanvas.width,
+        y: typeof y === 'number' ? y : Math.random() * butterflyCanvas.height,
+        vx: (Math.random() - 0.5) * (burst ? 3.8 : 1.3),
+        vy: (Math.random() - 0.5) * (burst ? 3.8 : 1.1),
+        flap: Math.random() * Math.PI * 2,
+        flapRate: 0.16 + Math.random() * 0.08,
+        scale: burst ? 0.78 : 0.62,
+        life: burst ? 110 : 999999
+      });
+      if (butterflyList.length > 34) butterflyList.shift();
+    }
+
+    function animateButterflies() {
+      butterflyCtx.clearRect(0, 0, butterflyCanvas.width, butterflyCanvas.height);
+
+      if (butterflyEnabled) {
+        for (let i = butterflyList.length - 1; i >= 0; i--) {
+          const b = butterflyList[i];
+          b.flap += b.flapRate;
+          b.x += b.vx + Math.sin(b.flap * 0.4) * 0.4;
+          b.y += b.vy + Math.cos(b.flap * 0.35) * 0.4;
+          b.life -= 1;
+
+          if (b.x < -24) b.x = butterflyCanvas.width + 16;
+          if (b.x > butterflyCanvas.width + 24) b.x = -16;
+          if (b.y < -24) b.y = butterflyCanvas.height + 16;
+          if (b.y > butterflyCanvas.height + 24) b.y = -16;
+
+          const wingScale = Math.max(0.24, Math.abs(Math.sin(b.flap)));
+          const alpha = b.life < 35 ? Math.max(0, b.life / 35) : 1;
+
+          butterflyCtx.save();
+          butterflyCtx.globalAlpha = alpha;
+          butterflyCtx.translate(b.x, b.y);
+          butterflyCtx.scale(b.scale, b.scale);
+
+          butterflyCtx.fillStyle = '#f9e6b3';
+          butterflyCtx.beginPath();
+          butterflyCtx.ellipse(-9 * wingScale, -2, 10 * wingScale, 6, -0.3, 0, Math.PI * 2);
+          butterflyCtx.fill();
+
+          butterflyCtx.fillStyle = '#d4af37';
+          butterflyCtx.beginPath();
+          butterflyCtx.ellipse(9 * wingScale, -2, 10 * wingScale, 6, 0.3, 0, Math.PI * 2);
+          butterflyCtx.fill();
+
+          butterflyCtx.fillStyle = '#fff8e1';
+          butterflyCtx.fillRect(-1.5, -7, 3, 14);
+          butterflyCtx.restore();
+
+          if (b.life <= 0) {
+            butterflyList.splice(i, 1);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateButterflies);
+    }
+
+    document.getElementById('butterflyToggleBtn').addEventListener('click', () => {
+      butterflyEnabled = !butterflyEnabled;
+      syncButterflyButton();
+      saveLocalState();
+      showToast(butterflyEnabled ? 'មេអំបៅ៖ បើក' : 'មេអំបៅ៖ បិទ');
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (!butterflyEnabled) return;
+      if (e.target.closest('button, input, select, form')) return;
+      spawnGoldenButterfly(e.clientX, e.clientY, true);
+      spawnGoldenButterfly(e.clientX + 12, e.clientY - 10, true);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && musicSettings.videoId && !userExplicitlyPaused) {
+        if (ytPlayerInstance && typeof ytPlayerInstance.playVideo === 'function') {
+          try {
+            ytPlayerInstance.playVideo();
+          } catch (_err) {}
+        }
+      }
+    });
+
+    window.addEventListener('resize', resizeButterflyCanvas);
+
+    // =========================================================================
+    // 10. INITIALIZATION & TELEGRAM MINI APP INTEGRATION
+    // =========================================================================
+    window.addEventListener('load', async () => {
+      try {
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg) {
+          tg.ready();
+          tg.expand();
+          if (tg.backgroundColor) {
+            document.documentElement.style.backgroundColor = tg.backgroundColor;
+          }
+        }
+      } catch (_err) {}
+
+      try {
+        const savedPhotos = JSON.parse(localStorage.getItem(KEY_PHOTOS) || '[]');
+        if (Array.isArray(savedPhotos)) galleryPhotos = savedPhotos;
+        clearedDefault = localStorage.getItem(KEY_CLEARED_DEFAULT) === '1';
+
+        const savedEndpoint = localStorage.getItem(KEY_CLOUD_URL);
+        cloudEndpoint = savedEndpoint !== null ? savedEndpoint : DEFAULT_NPOINT_ENDPOINT;
+
+        isAdminLoggedIn = sessionStorage.getItem(SESSION_ADMIN) === '1';
+
+        const savedMusic = JSON.parse(localStorage.getItem(KEY_MUSIC) || 'null');
+        if (savedMusic && typeof savedMusic === 'object') {
+          const parsedVid = parseYouTubeVideoId(savedMusic.videoId || '');
+          musicSettings = {
+            videoId: parsedVid || DEFAULT_YOUTUBE_ID,
+            softVolume: typeof savedMusic.softVolume === 'number'
+              ? Math.max(10, Math.min(50, savedMusic.softVolume))
+              : DEFAULT_SOFT_VOLUME
+          };
+        }
+
+        const savedButterfly = localStorage.getItem(KEY_BUTTERFLY);
+        if (savedButterfly !== null) {
+          butterflyEnabled = savedButterfly === '1';
+        }
+
+        const savedPhotoEffect = localStorage.getItem(KEY_PHOTO_EFFECT);
+        if (savedPhotoEffect !== null) {
+          photoEffectEnabled = savedPhotoEffect === '1';
+        }
+
+        const savedBlurBg = localStorage.getItem(KEY_BLUR_BG);
+        if (savedBlurBg !== null) {
+          blurBgEnabled = savedBlurBg === '1';
+        }
+      } catch (_err) {}
+
+      getExpectedAdminPassHash();
+      refillAnimationDeck();
+      resizeButterflyCanvas();
+      for (let i = 0; i < 8; i++) {
+        spawnGoldenButterfly();
+      }
+      animateButterflies();
+
+      syncButterflyButton();
+      syncPhotoEffectButton();
+      syncBlurBgButton();
+      applyAdminUI();
+      updateMusicUI();
+      renderSlides();
+
+      if (ytApiReady && musicSettings.videoId && !ytPlayerInstance) {
+        mountOrLoadYouTubeTrack(musicSettings.videoId);
+      }
+
+      if (cloudEndpoint) {
+        await pullFromCloud(false);
+      }
+    });
+  </script>
+</body>
+</html>
